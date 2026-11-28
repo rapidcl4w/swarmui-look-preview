@@ -1,0 +1,25 @@
+/* Povhub theme — clean modern dark. Pure CSS vars, no JS.
+   Selected in Settings → Theme → "Povhub". */
+:root {
+    --background: #0f1014;
+    --background-soft: #17181d;
+    --background-gray: #131418;
+    --background-gray-danger: #361f1f;
+    --background-panel: #1a1b21;
+    --background-panel-subtle: rgba(255, 255, 255, 0.04);
+    --shadow: #26272e;
+    --light-border: #2b2c33;
+    --border-color: #2e3038;
+    --text: #e6e6ea;
+    --text-soft: #a4a6b0;
+    --text-strong: #ffffff;
+    --popup-front: #ffffff;
+    --emphasis: #6f8cff;
+    --emphasis-soft: #3d4a80;
+    --emphasis-text: #ffffff;
+    --button-background: #2f3140;
+    --button-text: #ffffff;
+    --button-foreground-disabled: #77797f;
+    --range-track-color: #1c1d24;
+    --range-thumb-color: #3d3f4e;
+}

@@ -1,0 +1,76 @@
+/* Povhub mobile polish — complements SwarmUI's own small-window mode.
+   Upstream JS auto-adds body.small-window below 768px width (or when
+   forced via localStorage 'layout_mobileDesktop' = 'mobile') and starts
+   with panels collapsed + swipe gestures. This CSS makes that mode
+   actually usable. We never override JS-owned inline sizes (widths/
+   heights of sidebar/image), only things the JS never sets inline. */
+
+/* --- Touch sizing (applies in mobile mode) --- */
+body.small-window input, body.small-window select,
+body.small-window textarea, body.small-window button {
+    font-size: 16px; /* stops iOS focus auto-zoom */
+}
+
+body.small-window input:not([type="checkbox"]):not([type="range"]),
+body.small-window select, body.small-window textarea,
+body.small-window button, body.small-window .btn,
+body.small-window .form-control, body.small-window .dropdown-item {
+    min-height: 44px; /* finger-sized targets */
+}
+
+/* --- Panel toggle arrows: upstream HIDES these in small-window,
+   leaving only swipe gestures to open panels. Un-hide + enlarge. --- */
+body.small-window .t2i-split-quickbutton {
+    display: block !important;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.5rem 0.6rem;
+}
+
+/* Splitter bars: wider drag hit area for touch. */
+body.small-window .splitter-bar {
+    min-width: 24px;
+    min-height: 36px;
+}
+
+/* --- Open sidebar overlays content instead of crushing the image.
+   JS sets width/height/display inline (14rem drawer); position and
+   stacking are untouched by JS, so they're safe to own here. --- */
+body.small-window .input-sidebar {
+    position: fixed;
+    top: 3rem; /* below the top navbar */
+    left: 0;
+    z-index: 25;
+    background: var(--background-panel, #1a1b21);
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.6);
+}
+
+/* Drawer's params list scrolls on its own. */
+body.small-window .main_inputs_area_wrapper {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Bottom bar (prompt + history): cap height, scroll inside. --- */
+body.small-window .t2i-bottom-bar .tab-content,
+body.small-window .bottom-info-bar-container {
+    max-height: 50vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Batch (right sidebar): horizontal thumbnail strip instead of column. */
+body.small-window .current_image_batch {
+    max-height: 30vh;
+    overflow-y: auto;
+}
+
+/* --- Fallback for non-genpage pages (login etc.) via plain media. --- */
+@media screen and (max-width: 768px) {
+    input, select, textarea, button {
+        font-size: 16px;
+    }
+    .input, .btn, .form-control, .form-select {
+        min-height: 44px;
+    }
+}

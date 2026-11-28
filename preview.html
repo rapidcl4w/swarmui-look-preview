@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwarmUI look preview</title>
+<link rel="stylesheet" href="bootstrap.min.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="genpage.css">
+<link rel="stylesheet" href="modern.css">
+<link rel="stylesheet" href="modern_dark.css">
+<script src="preview.js"></script>
+</head>
+<body>
+<div id="main_window_wrapper">
+<nav class="top-tabs-list" id="top-tabs-list" style="display:flex; gap:0.5rem; padding:0.5rem 1rem; border-bottom: 1px solid var(--border-color); background: var(--background-gray);">
+  <div class="tab-button tab-button-selected">Generate</div>
+  <div class="tab-button">Images</div>
+  <div class="tab-button">Util</div>
+  <div class="tab-button">Server</div>
+  <div class="tab-button">User</div>
+</nav>
+<div id="Text2Image" class="genpage-content-area">
+<div class="t2i-top-bar-container" style="line-height:1.5">
+    <div class="t2i-top-bar" id="t2i_top_bar">
+        <div class="input-sidebar" id="input_sidebar">
+            <ul class="nav nav-tabs swarm-gen-tab-subnav" role="tablist" id="inputsidebartabcollection">
+                <li class="nav-item" role="presentation"><a class="nav-link active" href="#">Inputs</a></li>
+            </ul>
+            <div class="tab-content" id="inputsidebartab_content">
+                <div class="tab-pane show active genpage-bottom-tab" id="Input-Sidebar-Main-Tab" role="tabpanel">
+                    <div class="main_inputs_area_wrapper" id="main_inputs_area_wrapper">
+                        <div class="input_filter_container">
+                            <input type="text" class="main_inputs_filter auto-text" id="main_inputs_filter" placeholder="Filter parameters...">
+                        </div>
+                        <div id="main_inputs_area">
+                            <div class="auto-input">
+                                <div class="auto-input-name"><span class="auto-symbol">&#x2B9F;</span>Prompt</div>
+                                <div class="auto-input-content"><textarea class="auto-text">a cinematic drone shot over foggy mountains at sunrise</textarea></div>
+                            </div>
+                            <div class="auto-input">
+                                <div class="auto-input-name"><span class="auto-symbol">&#x2B9F;</span>Negative Prompt</div>
+                                <div class="auto-input-content"><textarea class="auto-text"></textarea></div>
+                            </div>
+                            <div class="auto-input">
+                                <div class="auto-input-name">Model</div>
+                                <div class="auto-input-content"><select class="auto-text"><option>minimax_h3_video</option></select></div>
+                            </div>
+                            <div class="auto-input">
+                                <div class="auto-input-name">Seed</div>
+                                <div class="auto-input-content"><input type="number" class="auto-text" value="354230219"></div>
+                            </div>
+                            <div class="auto-input">
+                                <div class="auto-input-name">Steps</div>
+                                <div class="auto-input-content"><input type="range" min="1" max="50" value="25"><input type="number" value="25" style="width:4rem;"></div>
+                            </div>
+                            <div class="auto-input">
+                                <div class="auto-input-name">Resolution</div>
+                                <div class="auto-input-content"><select class="auto-text"><option>1344 x 768</option></select></div>
+                            </div>
+                        </div>
+                        <div style="height: 10rem;"></div>
+                    </div>
+                    <div class="advanced_input_checkbox">
+                        <input type="checkbox" id="advanced_options_checkbox">
+                        <span>Display Advanced Options? <span id="advanced_hidden_count">12</span></span>
+                    </div>
+                </div>
+            </div>
+        </div><div class="t2i-top-split-bar splitter-bar" id="t2i-top-split-bar"><div class="t2i-split-quickbutton t2i-top-split-quickbutton" id="t2i-top-split-quickbutton" onclick="toggleLeft()">&#x21DA;</div></div><div class="main-image-area" id="main_image_area"><div class="current_image_wrapbox" id="current_image_wrapbox">
+            <ul class="nav nav-tabs swarm-gen-tab-subnav" id="currentimagecollection">
+                <li class="nav-item"><a class="nav-link active" href="#">Image</a></li>
+            </ul>
+            <div class="tab-content" id="currentimagecontent">
+                <div class="tab-pane show active genpage-bottom-tab" style="overflow:hidden" id="Image-Result-Tab">
+                    <div class="current_image drag_image_target" id="current_image">
+                        <div id="welcome_message" class="welcome_message">Povhub render console — look preview (static replica, real CSS)</div>
+                    </div>
+                </div>
+            </div>
+        </div><div class="t2i-top-split-bar splitter-bar" id="t2i-top-2nd-split-bar"></div><div class="current_image_batch" id="current_image_batch_wrapper">
+            <ul class="nav nav-tabs swarm-gen-tab-subnav" id="rightsidebarcollection">
+                <li class="nav-item"><a class="nav-link active" href="#">Batch</a></li>
+            </ul>
+            <div class="tab-content" id="rightsidebarcontent">
+                <div class="tab-pane show active genpage-bottom-tab" id="Image-Batch-Tab">
+                    <div class="current_image_preview" style="height:6rem;background:var(--background-panel-subtle);margin:0.25rem;border:1px solid var(--border-color);"></div>
+                    <div class="current_image_preview" style="height:6rem;background:var(--background-panel-subtle);margin:0.25rem;border:1px solid var(--border-color);"></div>
+                    <div class="current_image_preview" style="height:6rem;background:var(--background-panel-subtle);margin:0.25rem;border:1px solid var(--border-color);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="t2i-bottom-bar" id="bottom_bar">
+    <div class="t2i-mid-split-bar splitter-bar" id="t2i-mid-split-bar"><div class="t2i-split-quickbutton t2i-mid-split-quickbutton" id="t2i-bottom-split-quickbutton" onclick="toggleBottom()">&#x290B;</div></div>
+    <div class="bottom-info-bar-container" id="bottom_info_bar_container">
+        <ul class="nav nav-tabs swarm-gen-tab-subnav" id="bottombarcollection">
+            <li class="nav-item"><a class="nav-link active" href="#">Prompt</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">History</a></li>
+        </ul>
+        <div class="tab-content" id="bottombarcontent">
+            <div class="tab-pane show active genpage-bottom-tab">
+                <div class="alt-prompt-container">
+                    <div class="alt_prompt_textboxes">
+                        <textarea class="bottom-text-box auto-text" id="alt_text" placeholder="Prompt for next batch...">a cinematic drone shot over foggy mountains at sunrise</textarea>
+                    </div>
+                    <button class="basic-button render-button generate-button">Generate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</body>
+</html>
